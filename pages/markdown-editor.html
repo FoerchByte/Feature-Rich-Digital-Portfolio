@@ -1,0 +1,24 @@
+<!--
+  EN: Template for the Markdown Editor project.
+  PL: Szablon dla projektu Edytor Markdown.
+-->
+<a href="/projects" class="project-title-link">{{backToProjects}}</a>
+<h2 class="project-page-title">{{markdownEditorTitle}}</h2>
+<p>{{markdownEditorSubtitle}}</p>
+
+<!-- 
+  EN: Controls for the editor, e.g., to toggle spellcheck.
+  PL: Przyciski sterujące edytorem, np. do włączania sprawdzania pisowni.
+-->
+<div class="markdown-editor-controls">
+    <button id="spellcheck-toggle-btn" class="editor-btn">{{markdownSpellcheckEnable}}</button>
+</div>
+
+<!-- 
+  EN: Main application layout with an input textarea and a preview output div.
+  PL: Główny układ aplikacji z polem tekstowym do wprowadzania danych i kontenerem na podgląd.
+-->
+<div class="markdown-editor-app">
+    <textarea id="markdown-input" placeholder="Wpisz tekst w Markdown..." spellcheck="false"></textarea>
+    <div id="markdown-output" class="markdown-body"></div>
+</div>

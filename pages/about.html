@@ -1,0 +1,89 @@
+<!--
+  EN: Template for the "About Me" page. It includes a layout for a photo and bio,
+      a skills section, and an expandable timeline for experience and education.
+  PL: Szablon dla strony "O mnie". Zawiera układ na zdjęcie i biografię,
+      sekcję z umiejętnościami oraz rozwijaną oś czasu na doświadczenie i edukację.
+-->
+<div class="about-me-layout">
+    <!-- 
+      EN: A container for the profile photo. The `app.js` logic can be modified 
+          to switch between light/dark mode photos if needed.
+      PL: Kontener na zdjęcie profilowe. Logikę w `app.js` można zmodyfikować,
+          aby przełączać zdjęcia w zależności od motywu jasnego/ciemnego.
+    -->
+    <div class="about-me-photo">
+        <!-- EN: Placeholder for the light mode photo. -->
+        <!-- PL: Miejsce na zdjęcie dla motywu jasnego. -->
+        <img src="https://placehold.co/200x200/f8f9fa/dee2e6?text=Foto" alt="Profile photo" class="photo-light">
+        <!-- EN: Placeholder for the dark mode photo. -->
+        <!-- PL: Miejsce na zdjęcie dla motywu ciemnego. -->
+        <img src="https://placehold.co/200x200/1e1e1e/495057?text=Foto" alt="Profile photo - dark version" class="photo-dark">
+    </div>
+    <div class="about-me-content">
+        <h1>{{aboutTitle}}</h1>
+        <p class="about-subtitle">{{aboutSubtitle}}</p>
+        <p class="about-description">{{aboutContent}}</p>
+        
+        <h3>{{aboutSkillsTitle}}</h3>
+        <!-- 
+          EN: A section for technology/skill icons. Add or remove items as needed.
+          PL: Sekcja na ikony technologii/umiejętności. Dodaj lub usuń elementy według potrzeb.
+        -->
+        <div class="skills-icons">
+            <div class="skill-item"><img src="https://www.vectorlogo.zone/logos/w3_html5/w3_html5-icon.svg" alt="HTML5"><span>HTML5</span></div>
+            <div class="skill-item"><img src="https://www.vectorlogo.zone/logos/w3_css/w3_css-icon.svg" alt="CSS3"><span>CSS3</span></div>
+            <div class="skill-item"><img src="https://www.vectorlogo.zone/logos/javascript/javascript-icon.svg" alt="JavaScript"><span>JavaScript</span></div>
+        </div>
+
+        <!-- 
+          EN: Call-to-action buttons. The CV link is a placeholder.
+          PL: Przyciski wezwania do działania (CTA). Link do CV jest przykładowy.
+        -->
+        <div class="about-cta">
+            <a href="/projects" class="cta-button">{{aboutCtaProjects}}</a>
+            <a href="#" class="cta-button secondary" download>{{aboutCtaCv}}</a>
+        </div>
+    </div>
+</div>
+
+<!-- 
+  EN: A collapsible timeline section. The content is populated from translations.js.
+      The logic for expanding/collapsing is in `app.js` (`initializeAboutPage`).
+  PL: Rozwijana sekcja osi czasu. Treść jest pobierana z `translations.js`.
+      Logika rozwijania/zwijania znajduje się w `app.js` (`initializeAboutPage`).
+-->
+<div class="timeline-section collapsible">
+    <h2 class="section-title collapsible-header">{{timelineTitle}}</h2>
+    <div class="timeline-container">
+        <!-- EN: Example "Work" item. Duplicate this block to add more entries. -->
+        <!-- PL: Przykładowy element "Praca". Zduplikuj ten blok, aby dodać więcej wpisów. -->
+        <div class="timeline-item" data-type="work">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <div class="timeline-details">
+                        <h4 class="timeline-title">{{timelineWork1Title}}</h4>
+                        <p class="timeline-place">{{timelineWork1Place}}</p>
+                    </div>
+                    <span class="timeline-date">{{timelineWork1Date}}</span>
+                </div>
+                <div class="timeline-content"><p>{{timelineWork1Desc}}</p></div>
+            </div>
+        </div>
+        <!-- EN: Example "Education" item. Duplicate this block to add more entries. -->
+        <!-- PL: Przykładowy element "Edukacja". Zduplikuj ten blok, aby dodać więcej wpisów. -->
+        <div class="timeline-item" data-type="education">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <div class="timeline-details">
+                        <h4 class="timeline-title">{{timelineEdu1Title}}</h4>
+                        <p class="timeline-place">{{timelineEdu1Place}}</p>
+                    </div>
+                    <span class="timeline-date">{{timelineEdu1Date}}</span>
+                </div>
+                <div class="timeline-content"><p>{{timelineEdu1Desc}}</p></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+/**
+ * EN: Styles for the Snake Game module, using BEM methodology.
+ * PL: Style dla modułu Gra w Węża, z użyciem metodologii BEM.
+ */
+
+/* Block: The main game container */
+/* Blok: Główny kontener gry */
+.snake-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Element: A wrapper for the canvas and overlay messages.
+   PL: Kontener na płótno (canvas) oraz komunikaty nakładkowe.
+*/
+.snake-game__board-wrapper {
+    position: relative; /* EN: Provides positioning context for overlays. / PL: Zapewnia kontekst pozycjonowania dla nakładek. */
+}
+
+/* Element: The game canvas.
+   PL: Płótno gry.
+*/
+.snake-game__board {
+    background-color: var(--card-background);
+    border: 2px solid var(--border-color);
+    display: block;
+    margin: 0 auto;
+}
+
+/* Element: The info panel for scores.
+   PL: Panel informacyjny z wynikami.
+*/
+.snake-game__info {
+    display: flex;
+    justify-content: space-between;
+    width: 400px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Element: "Game Over" overlay.
+   PL: Nakładka "Koniec gry".
+*/
+.snake-game__game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.dark-mode .snake-game__game-over {
+    background-color: rgba(30, 30, 30, 0.9);
+}
+.snake-game__game-over-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--danger-color);
+    margin: 0 0 1rem 0;
+}
+
+/* Element: General purpose button (e.g., restart).
+   PL: Przycisk ogólnego przeznaczenia (np. restart).
+*/
+.snake-game__button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.snake-game__button:hover {
+    background-color: var(--primary-hover-color);
+}
+
+/* Element: Start message overlay.
+   PL: Nakładka z komunikatem startowym.
+*/
+.snake-game__start-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--text-color);
+    background-color: rgba(248, 249, 250, 0.85);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    pointer-events: none; /* EN: Allows touch events to pass through to the canvas. / PL: Pozwala na przechodzenie zdarzeń dotykowych do canvas. */
+    font-weight: 500;
+}
+.dark-mode .snake-game__start-message {
+    background-color: rgba(30, 30, 30, 0.85);
+}
+
+/* Element: Controls information text.
+   PL: Tekst informacyjny o sterowaniu.
+*/
+.snake-game__controls-info {
+    color: var(--completed-text);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}

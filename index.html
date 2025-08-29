@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- 
+  EN: Sets the document language to Polish. This is important for accessibility and SEO.
+  PL: Ustawia język dokumentu na polski. Jest to ważne dla dostępności i SEO.
+-->
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <!-- 
+      EN: Ensures the site is displayed correctly on mobile devices.
+      PL: Zapewnia prawidłowe wyświetlanie strony na urządzeniach mobilnych.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 
+      EN: The title of the page, which appears in the browser tab. Changed to be generic for the template.
+      PL: Tytuł strony, który pojawia się w karcie przeglądarki. Zmieniony na generyczny dla szablonu.
+    -->
+    <title>Vanilla JS SPA Template</title>
+
+    <!-- 
+      EN: Link to the main stylesheet.
+      PL: Link do głównego arkusza stylów.
+    -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 
+      EN: Importing the 'Inter' font from Google Fonts for a modern look.
+      PL: Import czcionki 'Inter' z Google Fonts dla nowoczesnego wyglądu.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 
+      EN: The site header, which is static and remains on the page at all times.
+      PL: Nagłówek strony, który jest statyczny i pozostaje na stronie przez cały czas.
+    -->
+    <header class="site-header">
+        <div class="container">
+            <!-- 
+              EN: The site title. The link points to the root ('/') to navigate to the homepage. The content is filled by JavaScript.
+              PL: Tytuł strony. Link wskazuje na katalog główny ('/'), aby nawigować do strony głównej. Treść jest wypełniana przez JavaScript.
+            -->
+            <h1 class="site-title" id="site-title"><a href="/"></a></h1>
+            
+            <!-- 
+              EN: The mobile menu button (hamburger icon).
+              PL: Przycisk menu mobilnego (ikona hamburgera).
+            -->
+            <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <!-- 
+              EN: A wrapper for navigation and controls, used for mobile layout.
+              PL: Kontener na nawigację i kontrolki, używany w układzie mobilnym.
+            -->
+            <div class="nav-wrapper" id="nav-wrapper">
+                <nav class="main-nav" id="main-nav">
+                    <!-- 
+                      EN: Navigation links. The text content is filled by JavaScript for multi-language support.
+                      PL: Linki nawigacyjne. Treść tekstowa jest wypełniana przez JavaScript w celu obsługi wielu języków.
+                    -->
+                    <a href="/about"></a>
+                    <a href="/projects"></a>
+                    <a href="/contact"></a>
+                </nav>
+                <div class="controls-wrapper">
+                    <!-- 
+                      EN: Language switcher buttons.
+                      PL: Przyciski do zmiany języka.
+                    -->
+                    <div class="lang-switcher" id="lang-switcher">
+                        <button data-lang="pl" class="active">PL</button>
+                        <button data-lang="en">EN</button>
+                    </div>
+                    <!-- 
+                      EN: Theme toggle button (light/dark mode).
+                      PL: Przycisk do zmiany motywu (tryb jasny/ciemny).
+                    -->
+                    <button id="theme-toggle" class="theme-toggle">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+      EN: The main content container. This is where JavaScript will inject the content of different pages.
+      PL: Główny kontener na treść. To tutaj JavaScript będzie wstrzykiwał zawartość różnych podstron.
+    -->
+    <main id="app-content" class="container content-section">
+        <!-- JavaScript will insert content here -->
+    </main>
+
+    <!-- 
+      EN: External library for parsing Markdown. It's loaded here to be available globally.
+      PL: Zewnętrzna biblioteka do parsowania Markdown. Jest ładowana tutaj, aby była dostępna globalnie.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- 
+      EN: The main application script, loaded as a module to enable modern JavaScript features like `import`.
+      PL: Główny skrypt aplikacji, ładowany jako moduł, aby umożliwić korzystanie z nowoczesnych funkcji JavaScript, takich jak `import`.
+    -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

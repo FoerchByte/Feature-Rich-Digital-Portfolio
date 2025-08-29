@@ -1,0 +1,39 @@
+<!--
+  EN: Template for the Snake Game project.
+  PL: Szablon dla projektu Gra w Węża.
+-->
+<a href="/projects" class="project-title-link">{{backToProjects}}</a>
+<h2 class="project-page-title">{{snakeGameTitle}}</h2>
+<div class="snake-game">
+    <!-- 
+      EN: Game info display for current score and high score.
+      PL: Wyświetlacz informacji o grze (wynik i najlepszy wynik).
+    -->
+    <div class="snake-game__info">
+        <span>{{snakeGameScore}}: <span id="snake-score">0</span></span>
+        <span>{{snakeGameHighScore}}: <span id="snake-high-score">0</span></span>
+    </div>
+
+    <!-- 
+      EN: A wrapper for the canvas and overlay messages (start/game over).
+      PL: Kontener na płótno (canvas) oraz komunikaty nakładkowe (start/koniec gry).
+    -->
+    <div class="snake-game__board-wrapper">
+        <canvas id="snake-canvas" class="snake-game__board" width="400" height="400"></canvas>
+        <div id="snake-start-message" class="snake-game__start-message">
+            <p>{{snakeGameStartMsg}}</p>
+        </div>
+        <div id="snake-game-over" class="snake-game__game-over hidden">
+            <p class="snake-game__game-over-text">{{snakeGameOver}}</p>
+            <button id="restart-snake-game-btn" class="snake-game__button">{{snakeGameRestart}}</button>
+        </div>
+    </div>
+
+    <!-- 
+      EN: A paragraph explaining the game controls.
+      PL: Paragraf wyjaśniający sterowanie w grze.
+    -->
+    <div class="snake-game__controls-info">
+        <p>{{snakeGameControls}}</p>
+    </div>
+</div>

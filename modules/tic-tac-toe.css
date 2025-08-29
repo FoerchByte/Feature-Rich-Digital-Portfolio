@@ -1,0 +1,110 @@
+/**
+ * EN: Styles for the Tic-Tac-Toe Game module.
+ * PL: Style dla modułu Gra w Kółko i Krzyżyk.
+ */
+
+.tic-tac-toe-app { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 1.5rem; 
+}
+
+/* EN: Containers for the setup screen and the main game view.
+  PL: Kontenery dla ekranu ustawień i głównego widoku gry.
+*/
+.game-setup, .game-view { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 1.5rem; 
+    width: 100%; 
+}
+.game-controls { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 1rem; 
+}
+
+/* EN: "Pill" style selectors for game mode and player side.
+  PL: Selektory w stylu "pastylki" dla trybu gry i wyboru strony.
+*/
+.game-mode-selector, .side-selector { 
+    display: flex; 
+    gap: 10px; 
+    background-color: var(--completed-bg); 
+    padding: 5px; 
+    border-radius: 20px; 
+}
+.game-mode-selector button, .side-selector button { 
+    background: none; 
+    border: none; 
+    padding: 0.5rem 1rem; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    font-weight: 500; 
+    color: var(--completed-text); 
+}
+.game-mode-selector button.active, .side-selector button.active { 
+    background-color: var(--card-background); 
+    color: var(--text-color); 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+
+/* EN: Scoreboard and game status displays.
+  PL: Wyświetlacze wyniku i statusu gry.
+*/
+#scoreboard { 
+    font-size: 1.2rem; 
+    font-weight: 500; 
+}
+#game-status { 
+    font-size: 1.5rem; 
+    font-weight: 500; 
+    min-height: 2.25rem; 
+}
+
+/* EN: The 3x3 game board grid.
+  PL: Siatka planszy gry 3x3.
+*/
+#game-board { 
+    display: grid; 
+    grid-template-columns: repeat(3, 100px); 
+    grid-template-rows: repeat(3, 100px); 
+    border: 2px solid var(--border-color); 
+}
+.cell { 
+    width: 100px; 
+    height: 100px; 
+    background-color: var(--card-background); 
+    border-right: 2px solid var(--border-color); 
+    border-bottom: 2px solid var(--border-color); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 3.5rem; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+}
+.cell:nth-child(3n) { border-right: none; }
+.cell:nth-child(n+7) { border-bottom: none; }
+.cell:hover { background-color: var(--completed-bg); }
+.cell.x { color: var(--primary-color); }
+.cell.o { color: var(--danger-color); }
+.cell.winning { background-color: var(--success-color); color: white !important; }
+
+/* EN: General purpose buttons for starting/restarting the game.
+  PL: Przyciski ogólnego przeznaczenia do startu/restartu gry.
+*/
+#restart-game-btn, #start-game-btn { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 0.75rem 1.5rem; 
+    font-size: 1rem; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+

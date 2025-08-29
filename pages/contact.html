@@ -1,0 +1,59 @@
+<!--
+  EN: Template for the "Contact" page. It includes a contact form and a sidebar 
+      with contact details and an optional AI assistant feature.
+  PL: Szablon dla strony "Kontakt". Zawiera formularz kontaktowy oraz panel boczny
+      z danymi kontaktowymi i opcjonalną funkcją asystenta AI.
+-->
+<h2>{{contactTitle}}</h2>
+<p>{{contactContent}}</p>
+<div class="contact-layout">
+    <div class="contact-form-wrapper">
+        <h3>{{contactFormTitle}}</h3>
+        <!-- 
+          EN: The contact form. Form submission logic is handled in `modules/contact.js`.
+              It uses Formspree by default, but can be adapted.
+          PL: Formularz kontaktowy. Logika wysyłki jest obsługiwana w `modules/contact.js`.
+              Domyślnie używa Formspree, ale można to zmienić.
+        -->
+        <form id="contact-form">
+            <div class="form-group">
+                <label for="name">{{formName}}</label>
+                <input type="text" id="name" name="name">
+                <small class="error-message"></small>
+            </div>
+            <div class="form-group">
+                <label for="email">{{formEmail}}</label>
+                <input type="email" id="email" name="email">
+                <small class="error-message"></small>
+            </div>
+            <div class="form-group">
+                <label for="message">{{formMessage}}</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+                <small class="error-message"></small>
+            </div>
+            <button type="submit">{{formSend}}</button>
+        </form>
+        <div id="form-success-message" class="hidden">{{formSuccess}}</div>
+    </div>
+    <div class="contact-sidebar">
+        <!-- 
+          EN: Contact info section. Replace '#' with your actual links.
+          PL: Sekcja z informacjami kontaktowymi. Zastąp '#' swoimi prawdziwymi linkami.
+        -->
+         <div class="contact-info">
+            <p><strong>Email:</strong> <a href="mailto:email@example.com">email@example.com</a></p>
+            <p><strong>LinkedIn:</strong> <a href="#" target="_blank">linkedin.com/in/username</a></p>
+            <p><strong>GitHub:</strong> <a href="#" target="_blank">github.com/username</a></p>
+        </div>
+        <!-- 
+          EN: AI assistant section. Requires a working Netlify Function (`gemini.js`).
+          PL: Sekcja asystenta AI. Wymaga działającej funkcji Netlify (`gemini.js`).
+        -->
+        <div class="gemini-assistant">
+            <h3>{{geminiTitle}}</h3><p>{{geminiContent}}</p>
+            <textarea id="email-draft" placeholder="{{geminiPlaceholder}}"></textarea>
+            <button id="generate-email-btn"><span>{{geminiBtn}}</span></button>
+            <div id="gemini-result-container" style="display: none;" aria-live="polite"><pre id="gemini-result"></pre></div>
+        </div>
+    </div>
+</div>

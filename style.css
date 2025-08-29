@@ -1,0 +1,358 @@
+/**
+ * @file style.css
+ * @description Main stylesheet for the SPA template.
+ * It includes global styles, theme variables, layout, and responsive design.
+ * @version 2.0.0
+ * @author Your Name
+ */
+
+/**
+ * @file style.css
+ * @description Główny arkusz stylów dla szablonu SPA.
+ * Zawiera style globalne, zmienne motywów, layout i responsywność.
+ * @version 2.0.0
+ * @author Twoje Imię
+ */
+
+/* EN: --- Color variables for theming ---
+  These CSS variables allow for easy theme switching (light/dark) by just toggling a class on the `body` element.
+  PL: --- Zmienne kolorów dla motywów ---
+  Te zmienne CSS pozwalają na łatwą zmianę motywu (jasny/ciemny) poprzez przełączenie jednej klasy na elemencie `body`.
+*/
+:root {
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --text-color: #212529;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --handle-color: #ced4da;
+    --completed-bg: #e9ecef;
+    --completed-text: #6c757d;
+}
+
+body.dark-mode {
+    --text-color: #e9ecef;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --border-color: #495057;
+    --handle-color: #495057;
+    --completed-bg: #343a40;
+    --completed-text: #adb5bd;
+}
+
+/* EN: --- Global Styles ---
+  Basic styles for the entire document.
+  PL: --- Style Globalne ---
+  Podstawowe style dla całego dokumentu.
+*/
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* EN: --- Header and Navigation ---
+  PL: --- Nagłówek i Nawigacja ---
+*/
+.site-header {
+    background-color: var(--card-background);
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: background-color 0.3s, border-color 0.3s;
+    position: relative;
+    z-index: 100;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+.site-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.controls-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 20px;
+}
+
+.main-nav a {
+    color: var(--primary-color);
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease-in-out;
+}
+
+.main-nav a:hover,
+.main-nav a.nav-active {
+    color: var(--primary-hover-color);
+    text-decoration: underline;
+}
+
+.lang-switcher {
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2px;
+    display: flex;
+}
+
+.lang-switcher button {
+    background: none;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 20px;
+    color: var(--text-color);
+}
+
+.lang-switcher button.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: var(--text-color);
+}
+.theme-toggle .moon-icon { display: none; }
+.theme-toggle .sun-icon { display: block; }
+
+.dark-mode .theme-toggle .moon-icon { display: block; }
+.dark-mode .theme-toggle .sun-icon { display: none; }
+
+/* EN: --- Mobile Menu (Hamburger) ---
+  PL: --- Menu Mobilne (Hamburger) ---
+*/
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 110;
+}
+
+.hamburger-bar {
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+/* EN: --- Main Content & Animations ---
+  PL: --- Główna Treść i Animacje ---
+*/
+.content-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* EN: Fade animations for smooth page transitions.
+  PL: Animacje "fade" dla płynnych przejść między stronami.
+*/
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* EN: --- Common Component Styles ---
+  Styles for elements that appear on multiple pages.
+  PL: --- Style Wspólnych Komponentów ---
+  Style dla elementów, które pojawiają się na wielu stronach.
+*/
+.project-title-link {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 1rem;
+}
+
+.project-title-link:hover {
+    color: var(--primary-hover-color);
+    text-decoration: underline;
+}
+
+.project-page-title, .section-title {
+    font-size: 2.5rem;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+    margin-top: 0;
+}
+
+/* EN: --- "About Me" Page Layout (example) ---
+  PL: --- Układ Strony "O Mnie" (przykład) ---
+*/
+.about-me-layout {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+.about-me-photo {
+    flex-shrink: 0;
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+.about-me-photo img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-color);
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.about-me-photo img:hover {
+    transform: scale(1.1);
+}
+
+.about-me-photo .photo-dark { display: none; }
+body.dark-mode .about-me-photo .photo-light { display: none; }
+body.dark-mode .about-me-photo .photo-dark { display: block; }
+
+.about-me-content h1 { font-size: 3rem; margin: 0 0 0.5rem 0; }
+.about-subtitle { font-size: 1.5rem; font-weight: 500; color: var(--completed-text); margin-bottom: 1.5rem; }
+.about-description { text-align: justify; }
+.about-me-content h3 { margin-top: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+.skills-icons { display: flex; gap: 2rem; margin-top: 1rem; }
+.skill-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-weight: 500; }
+.skill-item img { width: 50px; height: 50px; }
+.about-cta { margin-top: 2rem; display: flex; gap: 1rem; }
+.cta-button { background-color: var(--primary-color); color: white; padding: 0.8rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 500; transition: background-color 0.2s; }
+.cta-button:hover { background-color: var(--primary-hover-color); }
+.cta-button.secondary { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+.cta-button.secondary:hover { background-color: var(--primary-color); color: white; }
+
+/* EN: --- Projects Grid ---
+  PL: --- Siatka Projektów ---
+*/
+.project-filters { margin-bottom: 2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.project-filters button { background: none; border: 1px solid var(--border-color); color: var(--text-color); padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; font-weight: 500; transition: all 0.2s ease-in-out; }
+.project-filters button:hover { background-color: var(--completed-bg); border-color: var(--primary-color); }
+.project-filters button.active { background-color: var(--primary-color); border-color: var(--primary-color); color: white; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.project-card { background-color: var(--card-background); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07); transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s, border-color 0.3s; }
+a.project-card { text-decoration: none; color: inherit; }
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
+.project-card h3 { margin-top: 0; color: var(--primary-color); }
+
+/* EN: --- Utilities (loader, modal) ---
+  PL: --- Narzędzia (loader, modal) ---
+*/
+.loader { width: 18px; height: 18px; border: 2px solid #FFF; border-bottom-color: transparent; border-radius: 50%; display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite; margin-left: 10px; }
+@keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background-color: var(--card-background); padding: 2rem; border-radius: 8px; max-width: 400px; width: 90%; text-align: center; }
+.modal-buttons { margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem; }
+.modal-buttons button { padding: 0.6rem 1.2rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 500; }
+.modal-buttons .confirm-btn { background-color: var(--danger-color); color: white; }
+.modal-buttons .cancel-btn { background-color: var(--completed-bg); color: var(--text-color); }
+
+.hidden { display: none; }
+
+/*
+  EN: The .sr-only (screen-reader only) class hides an element visually
+      but keeps it accessible to screen readers. This is a standard a11y technique.
+  PL: Klasa .sr-only (tylko dla czytników ekranu) ukrywa element wizualnie, 
+      ale pozostawia go dostępnym dla czytników. Jest to standardowa technika a11y.
+*/
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* EN: --- Media Queries (Responsive Design) ---
+  PL: --- Media Queries (Responsywność) ---
+*/
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; }
+    .nav-wrapper { position: fixed; top: 0; right: 0; height: 100vh; width: 70%; max-width: 300px; background-color: var(--card-background); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transform: translateX(100%); transition: transform 0.3s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+    .site-header.nav-open .nav-wrapper { transform: translateX(0); }
+    .main-nav { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    .main-nav a { margin-left: 0; font-size: 1.5rem; }
+    .controls-wrapper { margin-left: 0; flex-direction: column; gap: 1.5rem; }
+    
+    /* EN: Hamburger icon animation. */
+    /* PL: Animacja ikony hamburgera. */
+    .site-header.nav-open .menu-toggle .hamburger-bar:nth-child(1) { transform: rotate(45deg); }
+    .site-header.nav-open .menu-toggle .hamburger-bar:nth-child(2) { opacity: 0; transform: translateX(20px); }
+    .site-header.nav-open .menu-toggle .hamburger-bar:nth-child(3) { transform: rotate(-45deg); }
+    
+    /* EN: Example of responsive adjustments for the "About Me" page. */
+    /* PL: Przykład responsywnych poprawek dla strony "O Mnie". */
+    .about-me-layout { flex-direction: column; text-align: center; }
+    .about-me-photo { margin-bottom: 1rem; }
+    .skills-icons, .about-cta { justify-content: center; }
+}

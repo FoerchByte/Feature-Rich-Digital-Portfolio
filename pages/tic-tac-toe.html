@@ -1,0 +1,37 @@
+<!--
+  EN: Template for the Tic-Tac-Toe Game project.
+  PL: Szablon dla projektu Gra w Kółko i Krzyżyk.
+-->
+<a href="/projects" class="project-title-link">{{backToProjects}}</a>
+<h2 class="project-page-title">{{ticTacToeTitle}}</h2>
+<div class="tic-tac-toe-app">
+    <!-- 
+      EN: Initial game setup view, hidden after the game starts.
+      PL: Początkowy widok ustawień gry, ukrywany po jej rozpoczęciu.
+    -->
+    <div class="game-setup" id="game-setup">
+        <div class="game-controls">
+            <div class="game-mode-selector" id="game-mode-selector">
+                <button data-mode="pvp" class="active">{{ticTacToeModePVP}}</button>
+                <button data-mode="pvc">{{ticTacToeModePVC}}</button>
+            </div>
+            <div class="side-selector" id="side-selector">
+                <span>{{ticTacToeChooseSide}}</span>
+                <button data-side="X" class="active">X</button>
+                <button data-side="O">O</button>
+            </div>
+        </div>
+        <button id="start-game-btn">{{ticTacToePlay}}</button>
+    </div>
+
+    <!-- 
+      EN: Main game view, shown after setup.
+      PL: Główny widok gry, pokazywany po zakończeniu ustawień.
+    -->
+    <div class="game-view" id="game-view" style="display: none;">
+        <div id="scoreboard"></div>
+        <div id="game-status" aria-live="polite"></div>
+        <div id="game-board"></div>
+        <button id="restart-game-btn">{{ticTacToeRestart}}</button>
+    </div>
+</div>

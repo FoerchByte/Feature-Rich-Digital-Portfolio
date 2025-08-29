@@ -1,0 +1,64 @@
+<!--
+  EN: Template for the Pomodoro Timer project.
+  PL: Szablon dla projektu Licznik Pomodoro.
+-->
+<a href="/projects" class="project-title-link">{{backToProjects}}</a>
+<h2 class="project-page-title">{{pomodoroTimerTitle}}</h2>
+<div class="pomodoro-app">
+    <!-- 
+      EN: Mode selection buttons (Work, Short Break, Long Break).
+      PL: Przyciski wyboru trybu (Praca, Krótka Przerwa, Długa Przerwa).
+    -->
+    <div class="pomodoro-modes">
+        <button data-mode="work" class="active">{{pomodoroModeWork}}</button>
+        <button data-mode="shortBreak">{{pomodoroModeShortBreak}}</button>
+        <button data-mode="longBreak">{{pomodoroModeLongBreak}}</button>
+    </div>
+
+    <!-- 
+      EN: Timer display with an SVG for the progress ring.
+      PL: Wyświetlacz licznika z okręgiem postępu w formacie SVG.
+    -->
+    <div class="pomodoro-timer">
+        <svg class="progress-ring" width="200" height="200">
+            <circle class="progress-ring-circle" stroke="white" stroke-width="8" fill="transparent" r="90" cx="100" cy="100"/>
+        </svg>
+        <span id="pomodoro-time-display">25:00</span>
+    </div>
+
+    <!-- 
+      EN: Main controls for the timer (Start/Pause, Reset).
+      PL: Główne przyciski sterujące licznikiem (Start/Pauza, Reset).
+    -->
+    <div class="pomodoro-controls">
+        <button id="pomodoro-start-pause-btn">{{pomodoroStart}}</button>
+        <button id="pomodoro-reset-btn">{{pomodoroReset}}</button>
+    </div>
+
+    <!-- 
+      EN: Settings section for customizing timer durations.
+      PL: Sekcja ustawień do personalizacji długości interwałów.
+    -->
+    <div class="pomodoro-settings">
+        <h3>{{pomodoroSettingsTitle}}</h3>
+        <div class="setting-item">
+            <label for="work-duration">{{pomodoroWorkLabel}}</label>
+            <input type="number" id="work-duration" min="1" value="25">
+        </div>
+        <div class="setting-item">
+            <label for="short-break-duration">{{pomodoroShortBreakLabel}}</label>
+            <input type="number" id="short-break-duration" min="1" value="5">
+        </div>
+        <div class="setting-item">
+            <label for="long-break-duration">{{pomodoroLongBreakLabel}}</label>
+            <input type="number" id="long-break-duration" min="1" value="15">
+        </div>
+        <button id="pomodoro-save-btn">{{pomodoroSaveSettings}}</button>
+    </div>
+
+    <!-- 
+      EN: An invisible element for screen readers to announce timer status changes (a11y).
+      PL: Niewidoczny element dla czytników ekranu, ogłaszający zmiany statusu licznika (a11y).
+    -->
+    <div id="pomodoro-announcer" aria-live="polite" class="sr-only"></div>
+</div>

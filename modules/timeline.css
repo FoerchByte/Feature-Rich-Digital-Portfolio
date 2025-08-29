@@ -1,0 +1,177 @@
+/**
+ * EN: Styles for the interactive timeline component on the "About Me" page.
+ * PL: Style dla interaktywnego komponentu osi czasu na stronie "O mnie".
+ */
+
+/* EN: CSS variables specific to the timeline for easier theming.
+  PL: Zmienne CSS specyficzne dla osi czasu, ułatwiające zmianę motywu.
+*/
+:root { 
+    --timeline-line-color: #dee2e6; 
+    --timeline-dot-color: #adb5bd; 
+    --timeline-dot-active-color: var(--primary-color); 
+}
+body.dark-mode { 
+    --timeline-line-color: #495057; 
+    --timeline-dot-color: #6c757d; 
+}
+
+/* EN: Main container for the timeline section.
+  PL: Główny kontener sekcji osi czasu.
+*/
+.timeline-section { 
+    margin-top: 4rem; 
+}
+
+/* EN: Header for the collapsible section with a dropdown icon.
+  PL: Nagłówek rozwijanej sekcji z ikoną strzałki.
+*/
+.timeline-section .collapsible-header { 
+    cursor: pointer; 
+    position: relative; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 1rem; 
+}
+.timeline-section .collapsible-header::after { 
+    content: ''; 
+    width: 20px; 
+    height: 20px; 
+    background-color: var(--text-color); 
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); 
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); 
+    transition: transform 0.3s ease-in-out; 
+}
+.timeline-section.active .collapsible-header::after { 
+    transform: rotate(180deg); 
+}
+
+/* EN: The main timeline container that animates its height.
+  PL: Główny kontener osi czasu, który animuje swoją wysokość.
+*/
+.timeline-container { 
+    position: relative; 
+    padding-left: 30px; 
+    border-left: 3px solid var(--timeline-line-color); 
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height 0.5s ease-in-out, margin-top 0.5s ease-in-out; 
+    margin-top: 0; 
+}
+.timeline-section.active .timeline-container { 
+    max-height: 2000px; 
+    margin-top: 2rem; 
+}
+
+/* EN: A single item on the timeline.
+  PL: Pojedynczy element na osi czasu.
+*/
+.timeline-item { 
+    position: relative; 
+    margin-bottom: 2rem; 
+}
+.timeline-item:last-child { 
+    margin-bottom: 0; 
+}
+
+/* EN: The dot on the timeline, styled based on entry type (work/education).
+  PL: Kropka na osi czasu, stylizowana w zależności od typu wpisu (praca/edukacja).
+*/
+.timeline-dot { 
+    position: absolute; 
+    left: -42px; 
+    top: 5px; 
+    width: 21px; 
+    height: 21px; 
+    border-radius: 50%; 
+    background-color: var(--background-color); 
+    border: 4px solid var(--timeline-dot-color); 
+    transition: background-color 0.3s, border-color 0.3s; 
+    box-sizing: border-box; 
+}
+.timeline-item[data-type="work"] .timeline-dot { 
+    border-color: var(--primary-color); 
+}
+.timeline-item[data-type="education"] .timeline-dot { 
+    border-color: var(--success-color); 
+}
+.timeline-item.active .timeline-dot { 
+    background-color: var(--timeline-dot-active-color); 
+}
+.timeline-item.active[data-type="education"] .timeline-dot { 
+    background-color: var(--success-color); 
+}
+
+/* EN: The card containing the details of a timeline entry.
+  PL: Karta zawierająca szczegóły wpisu na osi czasu.
+*/
+.timeline-card { 
+    background-color: var(--card-background); 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; 
+    padding: 1.5rem; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07); 
+    cursor: pointer; 
+    position: relative; 
+    padding-bottom: 3rem; 
+}
+.timeline-header { 
+    display: grid; 
+    grid-template-columns: 1fr auto; 
+    gap: 1rem; 
+    align-items: start; 
+}
+.timeline-card::after { 
+    content: ''; 
+    position: absolute; 
+    bottom: 1rem; 
+    right: 1.5rem; 
+    width: 16px; 
+    height: 16px; 
+    background-color: var(--completed-text); 
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); 
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); 
+    transition: transform 0.3s ease-in-out; 
+}
+.timeline-item.active .timeline-card::after { 
+    transform: rotate(180deg); 
+}
+.timeline-title { margin: 0; font-size: 1.2rem; }
+.timeline-place { margin: 0.25rem 0 0 0; font-style: italic; color: var(--completed-text); }
+.timeline-date { grid-column: 2 / 3; font-weight: 500; color: var(--completed-text); text-align: right; white-space: nowrap; }
+
+/* EN: The expandable content area of a timeline card.
+  PL: Rozwijana treść wewnątrz karty osi czasu.
+*/
+.timeline-content { 
+    max-height: 0; 
+    overflow: hidden; 
+    opacity: 0; 
+    transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, margin-top 0.4s ease-in-out; 
+}
+.timeline-item.active .timeline-content { 
+    max-height: 200px; 
+    opacity: 1; 
+    margin-top: 1rem; 
+}
+
+/* EN: Responsive adjustments for mobile devices.
+  PL: Poprawki responsywne dla urządzeń mobilnych.
+*/
+@media (max-width: 768px) { 
+    .timeline-header { 
+        grid-template-columns: 1fr; 
+    } 
+    .timeline-date { 
+        grid-column: 1 / 2; 
+        grid-row: 2 / 3; 
+        text-align: left; 
+        background-color: var(--completed-bg); 
+        padding: 0.2rem 0.6rem; 
+        border-radius: 4px; 
+        font-size: 0.9rem; 
+        margin-top: 0.5rem; 
+        display: inline-block; 
+        width: fit-content; 
+    } 
+}

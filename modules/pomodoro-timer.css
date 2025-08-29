@@ -1,0 +1,132 @@
+/**
+ * EN: Styles for the Pomodoro Timer module.
+ * PL: Style dla modułu Licznik Pomodoro.
+ */
+
+.pomodoro-app { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 2rem; 
+}
+
+/* EN: Mode selection buttons (Work, Short Break, Long Break).
+  PL: Przyciski wyboru trybu (Praca, Krótka Przerwa, Długa Przerwa).
+*/
+.pomodoro-modes { 
+    display: flex; 
+    gap: 1rem; 
+    background-color: var(--completed-bg); 
+    padding: 0.5rem; 
+    border-radius: 30px; 
+}
+.pomodoro-modes button { 
+    background: none; 
+    border: none; 
+    padding: 0.75rem 1.5rem; 
+    border-radius: 25px; 
+    cursor: pointer; 
+    font-weight: 500; 
+    color: var(--completed-text); 
+    transition: all 0.2s ease-in-out; 
+}
+.pomodoro-modes button.active { 
+    background-color: var(--card-background); 
+    color: var(--text-color); 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+}
+
+/* EN: Timer display with an SVG for the progress ring.
+  PL: Wyświetlacz licznika z okręgiem postępu w formacie SVG.
+*/
+.pomodoro-timer { 
+    position: relative; 
+    width: 200px; 
+    height: 200px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+#pomodoro-time-display { 
+    font-size: 3rem; 
+    font-weight: bold; 
+}
+.progress-ring { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    transform: rotate(-90deg); 
+}
+.progress-ring-circle { 
+    transition: stroke-dashoffset 0.5s; 
+    transform-origin: 50% 50%; 
+    stroke: var(--primary-color); 
+}
+
+/* EN: Main controls for the timer (Start/Pause, Reset).
+  PL: Główne przyciski sterujące licznikiem (Start/Pauza, Reset).
+*/
+.pomodoro-controls { 
+    display: flex; 
+    gap: 1rem; 
+}
+#pomodoro-start-pause-btn, #pomodoro-reset-btn { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 0.75rem 2rem; 
+    font-size: 1.2rem; 
+    border-radius: 8px; 
+    cursor: pointer; 
+}
+#pomodoro-reset-btn { 
+    background-color: var(--completed-bg); 
+    color: var(--text-color); 
+}
+
+/* EN: Settings section for customizing timer durations.
+  PL: Sekcja ustawień do personalizacji długości interwałów.
+*/
+.pomodoro-settings { 
+    margin-top: 1rem; 
+    padding: 1.5rem; 
+    background-color: var(--completed-bg); 
+    border-radius: 8px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1rem; 
+    width: 100%; 
+    max-width: 400px; 
+}
+.pomodoro-settings h3 { 
+    margin: 0 0 1rem 0; 
+    text-align: center; 
+}
+.setting-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.setting-item label { 
+    font-weight: 500; 
+}
+.setting-item input { 
+    width: 60px; 
+    padding: 0.5rem; 
+    border-radius: 6px; 
+    border: 1px solid var(--border-color); 
+    background-color: var(--background-color); 
+    color: var(--text-color); 
+}
+#pomodoro-save-btn { 
+    background-color: var(--success-color); 
+    color: white; 
+    border: none; 
+    padding: 0.75rem 1.5rem; 
+    font-size: 1rem; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+#pomodoro-save-btn.saved { 
+    background-color: var(--primary-color); 
+}

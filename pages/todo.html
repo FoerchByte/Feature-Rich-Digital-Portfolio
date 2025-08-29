@@ -1,0 +1,36 @@
+<!--
+  EN: Template for the To-Do List project.
+  PL: Szablon dla projektu Lista Zadań.
+-->
+<a href="/projects" class="project-title-link">{{backToProjects}}</a>
+<h2 class="project-page-title">{{todoTitle}}</h2>
+<div class="todo-app">
+    <!-- 
+      EN: Form for adding new tasks.
+      PL: Formularz do dodawania nowych zadań.
+    -->
+    <form class="todo-app__form" id="todo-form">
+        <input type="text" id="todo-input" class="todo-app__input" placeholder="{{todoPlaceholder}}" autocomplete="off">
+        <button type="submit" class="todo-app__add-btn">{{todoAddBtn}}</button>
+    </form>
+
+    <!-- 
+      EN: The list where tasks will be dynamically rendered by JavaScript.
+      PL: Lista, w której zadania będą dynamicznie renderowane przez JavaScript.
+    -->
+    <ul id="todo-list" class="todo-app__list"></ul>
+
+    <!-- 
+      EN: The footer with task counter, filters, and a "Clear completed" button. It's hidden by default.
+      PL: Stopka z licznikiem zadań, filtrami i przyciskiem "Wyczyść ukończone". Domyślnie ukryta.
+    -->
+    <div class="todo-app__footer" id="todo-footer" style="display: none;">
+        <span id="todo-counter" class="todo-app__counter" aria-live="polite"></span>
+        <div class="todo-app__filters" id="todo-filters">
+            <button data-filter="all" class="todo-app__filter-btn todo-app__filter-btn--active">{{todoFilterAll}}</button>
+            <button data-filter="active" class="todo-app__filter-btn">{{todoFilterActive}}</button>
+            <button data-filter="completed" class="todo-app__filter-btn">{{todoFilterCompleted}}</button>
+        </div>
+        <button id="clear-completed-btn" class="todo-app__clear-btn">{{todoClearCompleted}}</button>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<!--
+  EN: Template for the "Projects" page. It includes category filters and a grid
+      where project cards are dynamically rendered by `app.js`.
+  PL: Szablon dla strony "Projekty". Zawiera filtry kategorii oraz siatkę,
+      w której karty projektów są dynamicznie renderowane przez `app.js`.
+-->
+<h2 class="section-title">{{projectsTitle}}</h2>
+<p>{{projectsSubtitle}}</p>
+
+<!-- 
+  EN: Filter buttons. The `data-filter` attribute must match the `category` 
+      property in the `projectsData` array in `app.js`.
+  PL: Przyciski filtrów. Atrybut `data-filter` musi odpowiadać wartości 
+      `category` w tablicy `projectsData` w pliku `app.js`.
+-->
+<div class="project-filters">
+    <button data-filter="all" class="active">{{projectsCategoryAll}}</button>
+    <button data-filter="tools">{{projectsCategoryTools}}</button>
+    <button data-filter="creative">{{projectsCategoryCreative}}</button>
+    <button data-filter="games">{{projectsCategoryGames}}</button>
+</div>
+
+<!-- 
+  EN: This grid will be populated with project cards by the `renderProjects` function in `app.js`.
+  PL: Ta siatka zostanie wypełniona kartami projektów przez funkcję `renderProjects` w `app.js`.
+-->
+<div class="projects-grid" id="projects-grid"></div>

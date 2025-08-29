@@ -1,0 +1,148 @@
+/**
+ * EN: Styles for the Contact page module.
+ * PL: Style dla modułu strony "Kontakt".
+ */
+
+/* EN: Main two-column layout for the contact page.
+  PL: Główny, dwukolumnowy układ dla strony kontaktowej.
+*/
+.contact-layout { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 2rem; 
+}
+
+/* EN: Wrapper for the contact form itself.
+  PL: Kontener na sam formularz kontaktowy.
+*/
+.contact-form-wrapper { 
+    background-color: var(--card-background); 
+    padding: 2rem; 
+    border-radius: 8px; 
+}
+.contact-form-wrapper h3 { 
+    margin-top: 0; 
+}
+.contact-form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1rem; 
+}
+
+/* EN: Styling for individual form groups (label, input, error message).
+  PL: Style dla pojedynczych grup formularza (etykieta, pole, komunikat błędu).
+*/
+.form-group { 
+    display: flex; 
+    flex-direction: column; 
+}
+.form-group label { 
+    margin-bottom: 0.5rem; 
+    font-weight: 500; 
+}
+.form-group input, .form-group textarea { 
+    padding: 0.75rem; 
+    font-size: 1rem; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    background-color: var(--background-color); 
+    color: var(--text-color); 
+}
+.form-group.error input, .form-group.error textarea { 
+    border-color: var(--danger-color); 
+}
+.error-message { 
+    color: var(--danger-color); 
+    font-size: 0.85rem; 
+    min-height: 1.2em; 
+}
+.contact-form button { 
+    align-self: flex-start; 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 0.75rem 1.5rem; 
+    font-size: 1rem; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+
+/* EN: Styling for the sidebar containing contact info and the AI assistant.
+  PL: Style dla panelu bocznego zawierającego dane kontaktowe i asystenta AI.
+*/
+.contact-sidebar .contact-info { 
+    background-color: var(--card-background); 
+    padding: 2rem; 
+    border-radius: 8px; 
+}
+.contact-info a { 
+    color: var(--primary-color); 
+    text-decoration: none; 
+    font-weight: 500; 
+}
+.contact-info a:hover { 
+    text-decoration: underline; 
+}
+.gemini-assistant { 
+    margin-top: 2rem; 
+    background-color: var(--card-background); 
+    padding: 2rem; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.07); 
+}
+.gemini-assistant h3 { 
+    margin-top: 0; 
+    font-size: 1.5rem; 
+}
+.gemini-assistant textarea { 
+    width: 100%; 
+    padding: 0.75rem; 
+    font-size: 1rem; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    background-color: var(--background-color); 
+    color: var(--text-color); 
+    min-height: 100px; 
+    margin-bottom: 1rem; 
+    resize: vertical; 
+}
+.gemini-assistant button { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 0.75rem 1.5rem; 
+    font-size: 1rem; 
+    font-weight: 500; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: background-color 0.2s ease-in-out; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+.gemini-assistant button:hover { 
+    background-color: var(--primary-hover-color); 
+}
+.gemini-assistant button:disabled { 
+    background-color: #a0caff; 
+    cursor: not-allowed; 
+}
+#gemini-result-container { 
+    margin-top: 1.5rem; 
+}
+#gemini-result { 
+    padding: 1rem; 
+    background-color: var(--completed-bg); 
+    border-radius: 6px; 
+    white-space: pre-wrap; 
+    font-family: monospace; 
+}
+
+/* EN: On mobile devices, the layout switches to a single column.
+  PL: Na urządzeniach mobilnych, układ przełącza się na jedną kolumnę.
+*/
+@media (max-width: 768px) { 
+    .contact-layout { 
+        grid-template-columns: 1fr; 
+    } 
+}
